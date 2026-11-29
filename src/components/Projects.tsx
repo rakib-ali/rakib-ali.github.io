@@ -53,50 +53,57 @@ export function Projects() {
               className="group cursor-pointer"
               onClick={() => setSelected(project)}
             >
-              {/* Folder container */}
-              <div className="relative pt-4">
-                {/* Top folder tab */}
-                <div className="h-3.5 w-20 rounded-t-lg border-x border-t border-white/15 bg-white/[0.04] backdrop-blur-sm transition-colors group-hover:border-white/30" />
+              {/* Folder container matching reference video */}
+              <div className="relative pt-3.5">
+                {/* Seamless top-left folder tab */}
+                <div className="relative z-0 -mb-px ml-0.5 h-3.5 w-24 rounded-t-xl border-x border-t border-white/15 bg-[#151518]" />
 
                 {/* Back pocket */}
-                <div className="relative h-44 rounded-b-xl rounded-tr-xl border border-white/15 bg-white/[0.025] p-3 shadow-2xl transition-colors group-hover:border-white/30">
-                  {/* Animated peeking preview sheets visible softly through frosted glass */}
-                  <div className="pointer-events-none absolute inset-x-3 top-4 h-32">
-                    <div className="absolute inset-x-3 top-3 h-28 rounded-md border border-black/10 bg-zinc-300/85 p-2.5 text-[9px] font-mono text-zinc-800 shadow-md transition-all duration-300 ease-out group-hover:-translate-y-9 group-hover:-rotate-3">
-                      <span className="block font-bold uppercase tracking-wider text-zinc-600">
-                        {project.clientOrDomain}
+                <div className="relative h-44 rounded-b-2xl rounded-tr-2xl border border-white/15 bg-[#151518]/90 p-3 shadow-2xl transition-colors duration-300 group-hover:border-white/30">
+                  {/* 3 layered paper sheets tucked low at rest; fan upward on hover */}
+                  <div className="pointer-events-none absolute inset-x-3.5 top-8 bottom-3">
+                    {/* Left fanned card */}
+                    <div className="absolute left-1 right-6 top-2 h-28 rounded-lg border border-black/10 bg-zinc-300/90 p-2.5 text-[9px] font-mono text-zinc-800 shadow-md transition-all duration-300 ease-out group-hover:-translate-x-1.5 group-hover:-translate-y-10 group-hover:-rotate-6">
+                      <span className="block font-bold uppercase tracking-wider text-zinc-600 truncate">
+                        {project.stack.slice(0, 2).join(' • ')}
                       </span>
-                      <span className="mt-1 block truncate">{project.previewLines[0]}</span>
+                      <span className="mt-1 block truncate text-zinc-700">
+                        {project.previewLines[0]}
+                      </span>
                     </div>
 
-                    <div className="absolute inset-x-1 top-5 h-28 rounded-md border border-black/10 bg-white/90 p-2.5 text-[9px] font-mono text-zinc-900 shadow-lg transition-all duration-300 ease-out group-hover:-translate-y-11 group-hover:rotate-2">
+                    {/* Right fanned card */}
+                    <div className="absolute left-6 right-1 top-2.5 h-28 rounded-lg border border-black/10 bg-zinc-200/95 p-2.5 text-[9px] font-mono text-zinc-800 shadow-md transition-all duration-300 ease-out group-hover:translate-x-1.5 group-hover:-translate-y-10 group-hover:rotate-6">
+                      <span className="block text-right font-bold uppercase tracking-wider text-zinc-500">
+                        {project.period}
+                      </span>
+                      <span className="mt-1 block truncate text-zinc-700">
+                        {project.previewLines[2] || project.previewLines[1]}
+                      </span>
+                    </div>
+
+                    {/* Center main sheet */}
+                    <div className="absolute inset-x-2 top-3 h-28 rounded-lg border border-black/10 bg-white p-2.5 text-[9px] font-mono text-zinc-900 shadow-lg transition-all duration-300 ease-out group-hover:-translate-y-12 group-hover:scale-[1.02]">
                       <div className="flex items-center justify-between text-[8px] text-zinc-500">
-                        <span>{project.period}</span>
-                        <span>SPEC.MD</span>
+                        <span className="truncate">{project.clientOrDomain}</span>
+                        <span>CASE</span>
                       </div>
-                      <p className="mt-1.5 font-semibold text-black">{project.impactMetric}</p>
+                      <p className="mt-1.5 font-semibold text-black truncate">
+                        {project.impactMetric}
+                      </p>
                       <p className="mt-0.5 truncate text-zinc-600">{project.previewLines[1]}</p>
                     </div>
                   </div>
 
-                  {/* Translucent frosted-glass front folder flap */}
-                  <div className="relative z-10 mt-8 flex h-[8rem] flex-col justify-between rounded-lg border border-white/15 bg-[#111114]/55 p-4 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_-8px_24px_rgba(0,0,0,0.45)] transition-all duration-300 group-hover:translate-y-0.5 group-hover:bg-[#111114]/45 group-hover:border-white/25">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-                        0{idx + 1}
-                      </span>
-                      <span className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-[9px] text-zinc-400">
-                        {project.stack[0]}
-                      </span>
-                    </div>
-
-                    <div className="flex items-end justify-between gap-2">
-                      <h3 className="text-base font-bold leading-tight text-white">
+                  {/* Translucent frosted-glass front flap (clean title + white arrow button) */}
+                  <div className="relative z-10 mt-8 flex h-[8.1rem] flex-col justify-end rounded-xl border border-white/15 bg-[#121215]/60 p-4 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_-8px_24px_rgba(0,0,0,0.4)] transition-all duration-300 group-hover:bg-[#121215]/50 group-hover:border-white/25">
+                    <div className="flex items-end justify-between gap-3">
+                      <h3 className="text-base sm:text-[17px] font-bold leading-snug text-white">
                         {project.title}
                       </h3>
                       <span
                         aria-hidden="true"
-                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-all duration-200 group-hover:bg-white group-hover:text-black"
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-black shadow-md transition-transform duration-200 group-hover:scale-110"
                       >
                         <ArrowRight className="h-3.5 w-3.5" />
                       </span>

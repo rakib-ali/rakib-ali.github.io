@@ -292,12 +292,12 @@ export function InteractiveFooter() {
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onClick={() => setAutoParted((prev) => !prev)}
-        className="relative h-64 sm:h-80 w-full overflow-hidden bg-white text-black cursor-pointer"
+        className="relative h-80 sm:h-[26rem] md:h-[28rem] w-full overflow-hidden bg-white text-black cursor-pointer"
       >
-        {/* Layer 1 (z-0): Massive Edge-to-Edge Watermark */}
+        {/* Layer 1 (z-0): Massive Edge-to-Edge Watermark shifted toward top */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden select-none"
+          className="pointer-events-none absolute inset-0 z-0 flex items-start justify-center pt-2 sm:pt-3 md:pt-4 overflow-hidden select-none"
         >
           <span className="text-[24vw] font-bold uppercase tracking-tighter leading-none text-neutral-100">
             RAKIB
@@ -319,6 +319,16 @@ export function InteractiveFooter() {
             isParted ? 'scale-105' : 'scale-100'
           }`}
         />
+      </div>
+
+      {/* Bottom Black Footer Band below White Crowd Stage (matching reference video) */}
+      <div className="bg-[#0a0a0a] px-6 py-3.5 sm:px-10 sm:py-5 md:px-16">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-[11px] font-mono text-zinc-500">
+          <span>Thanks for scrolling — built by {PORTFOLIO_DATA.brand.fullName}.</span>
+          <span>
+            {PORTFOLIO_DATA.brand.currentOrg} • {PORTFOLIO_DATA.brand.locationBadge}
+          </span>
+        </div>
       </div>
     </footer>
   );
