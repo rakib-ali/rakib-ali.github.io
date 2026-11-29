@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+*.local
+.env
+
+# Unused local illustration packs (only active assets are tracked)
+public/Bust/
+public/Sitting/
+public/Standing/*.svg
+public/1795891754407.png
